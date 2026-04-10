@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你是哪种老师？· 教师人格测试</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <section id="intro" class="screen active">
+    <div class="hero card hero-minimal">
+      <div style="font-size:52px;margin-bottom:16px">🍎</div>
+      <h1>你是<em>哪种</em>老师？</h1>
+      <div class="sub">25 道只有老师才懂的日常<br/>测出你的专属教师人格<br/>每种老师都了不起，但崩溃的方式各不相同。</div>
+      <div class="hero-actions">
+        <button id="startBtn" class="btn-primary">开始测试</button>
+      </div>
+      <div class="footer-links" style="margin-top:32px">
+        <span>基于 <a href="../index.html">SBTI 人格测试</a> 改编 · 教师专属版</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="test" class="screen">
+    <div class="test-wrap card">
+      <div class="topbar">
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="progress-text" id="progressText">0 / 15</div>
+      </div>
+      <div id="questionList" class="question-list"></div>
+      <div class="actions-bottom">
+        <div class="hint" id="testHint">请作答全部题目~</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button id="backIntroBtn" class="btn-secondary">返回首页</button>
+          <button id="submitBtn" class="btn-primary" disabled>查看我的教师人格</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="result-wrap card">
+      <div class="result-layout">
+        <div class="result-top">
+          <div class="poster-box" id="posterBox">
+            <div class="poster-emoji" id="posterEmoji">🍎</div>
+            <div class="poster-caption" id="posterCaption">……</div>
+          </div>
+          <div class="type-box">
+            <div class="type-kicker" id="resultModeKicker">你的教师人格</div>
+            <div class="type-name" id="resultTypeName">——</div>
+            <div class="match" id="matchBadge">匹配度 --%</div>
+            <div class="type-subname" id="resultTypeSub"></div>
+          </div>
+        </div>
+        <div class="analysis-box"><h3>人格解读</h3><p id="resultDesc"></p></div>
+        <div class="dim-box"><h3>五维能量图谱</h3><div id="dimList" class="dim-list"></div></div>
+        <div class="note-box"><h3>写给你的话</h3><p id="funNote"></p></div>
+        <details class="author-box">
+          <summary>关于这个测试</summary>
+          <div class="author-content">
+            <p>本测试改编自 SBTI 人格测试，为教师群体重新设计。</p>
+            <p>涵盖温度、能量、秩序、韧性、创意五个维度，25道校园日常场景题匹配你最接近的教师人格。据说还有隐藏人格……</p>
+            <p>它不是考核，是一面镜子——照见那个每天站在讲台上的、了不起的你。分享给你的同事，看看她们是哪种老师。</p>
+          </div>
+        </details>
+      </div>
+      <div class="result-actions">
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button id="sharePosterBtn" class="btn-primary">生成分享海报</button>
+          <button id="restartBtn" class="btn-secondary">重新测试</button>
+          <button id="toTopBtn" class="btn-secondary">回到首页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="poster-overlay" id="posterOverlay">
+    <div class="poster-modal">
+      <h3>长按保存，发给你的同事吧 ❤️</h3>
+      <canvas id="posterCanvas" width="750" height="1200"></canvas>
+      <div class="poster-modal-actions">
+        <button id="downloadPosterBtn" class="btn-primary">保存图片</button>
+        <button id="closePosterBtn" class="btn-secondary">关闭</button>
+      </div>
+      <div class="hint">手机端长按保存 · 电脑端点击保存按钮</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/poster.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
